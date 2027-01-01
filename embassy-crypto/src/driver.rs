@@ -1093,6 +1093,10 @@ unitrait::unitrait! {
         /// Finish the computation, writing the tag to `out`.
         fn finalize(ctx: Self::Context, out: &mut [u8; 16]);
 
+        /// Finish the computation, writing the tag to `out`, and reset the
+        /// context to its post-init, pre-message state.
+        fn finalize_reset(ctx: &mut Self::Context, out: &mut [u8; 16]);
+
         /// Reset the context to its post-init, pre-message state.
         fn reset(ctx: &mut Self::Context);
     }
@@ -1309,6 +1313,10 @@ unitrait::unitrait! {
 
         /// Finish the computation, writing the tag to `out`.
         fn finalize(ctx: Self::Context, out: &mut [u8; 16]);
+
+        /// Finish the computation, writing the tag to `out`, and reset the
+        /// context to its post-init, pre-message state.
+        fn finalize_reset(ctx: &mut Self::Context, out: &mut [u8; 16]);
 
         /// Reset the context to its post-init, pre-message state.
         fn reset(ctx: &mut Self::Context);
